@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>매실 (Maesil) — 매일 실컷 찍어도 용량 걱정 끝</title>
+  <meta name="description" content="스마트폰 사진과 영상을 내 데스크톱 PC로 초고속 백업·관리하고 휴대폰 용량을 비우는 개인 클라우드, 매실 공식 홈페이지" />
+  <style>
+    :root {
+      --bg: #f7f8fa;
+      --card: #ffffff;
+      --border: #e5e7eb;
+      --text: #111827;
+      --muted: #6b7280;
+      --accent: #4e9f3d;
+      --accent-dark: #3a822b;
+      --accent-soft: #eef7eb;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Malgun Gothic', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 12px 0 28px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand img {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: #fff;
+    }
+    .brand-title { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+    .brand-sub { font-size: 12px; color: var(--muted); }
+    nav { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .nav-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 8px 12px;
+      border-radius: 10px;
+    }
+    .nav-link:hover { background: var(--accent-soft); color: var(--accent-dark); }
+
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 40px 28px;
+      text-align: center;
+      box-shadow: 0 8px 30px rgba(17, 24, 39, 0.04);
+      margin-bottom: 24px;
+    }
+    .hero-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .hero-logo {
+      width: 84px;
+      height: 84px;
+      border-radius: 22px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      margin: 0 auto 18px;
+      display: block;
+      background: #fff;
+    }
+    .hero h1 {
+      font-size: clamp(26px, 4vw, 38px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+    }
+    .hero p {
+      font-size: 15.5px;
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto 26px;
+    }
+    .cta-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 14px 24px;
+      border-radius: 14px;
+      box-shadow: 0 6px 18px rgba(78, 159, 61, 0.25);
+    }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #f3f4f6;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 14px 20px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { background: #e5e7eb; }
+    .hero-note {
+      margin-top: 14px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+    }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .card h2 {
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .card p, .card li {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .card ul {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    footer {
+      margin-top: 36px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    footer a { color: var(--accent-dark); text-decoration: none; font-weight: 700; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="./index.html">
+        <img src="./logo.png" alt="매실 로고" />
+        <div>
+          <div class="brand-title">매실 (Maesil)</div>
+          <div class="brand-sub">매일 실컷 찍어도 용량 걱정 끝</div>
+        </div>
+      </a>
+      <nav>
+        <a class="nav-link" href="#install">설치 안내</a>
+        <a class="nav-link" href="#features">주요 기능</a>
+        <a class="nav-link" href="./privacy.html">개인정보처리방침</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <span class="hero-badge">내 PC가 곧 나만의 클라우드 드라이브</span>
+      <img class="hero-logo" src="./logo.png" alt="매실 아이콘" />
+      <h1>스마트폰 사진·영상,<br />원본 그대로 내 PC에 안전 보관</h1>
+      <p>
+        매월 비싼 클라우드 구독료 없이, 집 안 Wi-Fi에서는 초고속 직결로,<br />
+        집 밖 LTE/5G에서도 원격 터널로 내 PC 공유폴더에 바로 연결해 휴대폰 용량을 비우세요.
+      </p>
+      <div class="cta-row">
+        <a class="btn-primary" href="https://github.com/hyeonsurv/maesil.github.io/releases/latest/download/Maesil-PC-Windows.zip">
+          Windows PC 버전 다운로드 (ZIP)
+        </a>
+        <a class="btn-secondary" href="https://github.com/hyeonsurv/maesil.github.io/releases/latest">
+          모든 릴리즈 버전 보기
+        </a>
+      </div>
+      <div class="hero-note">
+        지원 환경: Windows 10 / 11 (64bit) · 스마트폰 앱은 Google Play 스토어에서 <strong>매실</strong>을 설치하세요.
+      </div>
+    </section>
+
+    <section id="install" class="grid-3">
+      <div class="card">
+        <div class="step-num">1</div>
+        <h2>PC 버전 압축 해제 &amp; 실행</h2>
+        <p>
+          <strong>Maesil-PC-Windows.zip</strong> 파일을 다운로드해 원하는 폴더에 압축을 푼 뒤 <code>매실.exe</code>를 실행하세요. 기본 공유폴더(<code>MaesilShare</code>)가 자동 생성됩니다.
+        </p>
+      </div>
+      <div class="card">
+        <div class="step-num">2</div>
+        <h2>QR 코드로 3초 간편 연결</h2>
+        <p>
+          PC 매실 화면 상단의 QR 코드를 스마트폰 매실 앱의 <strong>[QR 코드 스캔으로 바로 연결]</strong>로 스캔하면 고유 연결 아이디·주소·PIN이 자동 저장됩니다.
+        </p>
+      </div>
+      <div class="card">
+        <div class="step-num">3</div>
+        <h2>보내고 휴대폰 용량 비우기</h2>
+        <p>
+          앱 우측 하단 <strong>+</strong> 버튼으로 사진·영상·파일을 PC로 원본 전송하면 휴대폰 원본 자동 삭제 옵션으로 저장 공간을 즉시 확보할 수 있습니다.
+        </p>
+      </div>
+    </section>
+
+    <section id="features" class="grid-3">
+      <div class="card">
+        <h2>초고속 로컬 + 외부 터널</h2>
+        <ul>
+          <li>집 안 Wi-Fi: 공유기 내부 IP로 초고속 직접 전송</li>
+          <li>집 밖 LTE/5G: 고유 연결 아이디·PIN 기반 자동 터널 추적</li>
+          <li>개인 PC에 저장되므로 타사 서버에 파일이 남지 않음</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>편리한 사진·파일 관리</h2>
+        <ul>
+          <li>사진/영상 3열 썸네일 그리드 &amp; 목록 보기 지원</li>
+          <li>길게 누른 채 드래그하여 여러 파일 한 번에 선택</li>
+          <li>폴더 이동, 무손실 원본 저장, 이름·확장자 실시간 검색</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>합리적인 이용 정책</h2>
+        <ul>
+          <li>기본 모든 전송·관리 기능 무료 제공 (전송 시 짧은 광고)</li>
+          <li><strong>월 990원</strong> Google Play 자동결제 구독으로 모든 광고 제거</li>
+          <li>언제든 Google Play 계정 설정에서 간편 해지 가능</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      <div>
+        운영자: <strong>이규현</strong> · 문의: <a href="mailto:hyeonsurv@gmail.com">hyeonsurv@gmail.com</a>
+      </div>
+      <div>
+        <a href="./privacy.html">개인정보처리방침</a> ·
+        <a href="https://github.com/hyeonsurv/maesil.github.io" target="_blank" rel="noopener noreferrer">GitHub 저장소</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
