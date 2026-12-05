@@ -289,6 +289,33 @@
       font-size: 13px;
       font-weight: 700;
     }
+    .smartscreen-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .smartscreen-figure {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #f9fafb;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .smartscreen-cap {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent-dark);
+    }
+    .smartscreen-figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+      border: 1px solid #d1d5db;
+    }
 
     @media (max-width: 640px) {
       .container {
@@ -318,6 +345,9 @@
       }
       .faq-body {
         padding: 10px 14px 14px;
+      }
+      .smartscreen-grid {
+        grid-template-columns: 1fr;
       }
     }
 
@@ -423,6 +453,16 @@
             </p>
             <div class="faq-steps">
               진행 순서: 파란 창 왼쪽의 [추가 정보] 클릭 → 하단에 나타나는 [실행] 버튼 클릭
+            </div>
+            <div class="smartscreen-grid">
+              <div class="smartscreen-figure">
+                <div class="smartscreen-cap">① 파란 창 좌측의 [추가 정보] 클릭</div>
+                <img src="./smartscreen-step1.png" alt="Windows의 PC 보호 화면에서 추가 정보 클릭" loading="lazy" />
+              </div>
+              <div class="smartscreen-figure">
+                <div class="smartscreen-cap">② 아래에 나타나는 [실행] 버튼 클릭</div>
+                <img src="./smartscreen-step2.png" alt="매실.exe 실행 버튼 클릭" loading="lazy" />
+              </div>
             </div>
           </div>
         </details>
