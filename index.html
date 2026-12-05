@@ -144,6 +144,12 @@
       font-size: 12.5px;
       color: var(--muted);
     }
+    .hero-tip {
+      margin: 12px auto 0;
+      font-size: 12.5px;
+      color: var(--accent-dark);
+      font-weight: 600;
+    }
 
     .grid-3 {
       display: grid;
@@ -185,6 +191,135 @@
       flex-direction: column;
       gap: 6px;
     }
+    .step-tip {
+      margin-top: 12px;
+      padding: 10px 12px;
+      background: var(--accent-soft);
+      border: 1px solid #d5ebd0;
+      border-radius: 10px;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--accent-dark);
+    }
+
+    .faq-section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+    .faq-header {
+      margin-bottom: 16px;
+    }
+    .faq-header h2 {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .faq-header p {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    details.faq-item {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #fafcfb;
+      overflow: hidden;
+    }
+    details.faq-item[open] {
+      border-color: #c8e3c1;
+      background: #ffffff;
+    }
+    summary.faq-q {
+      list-style: none;
+      cursor: pointer;
+      padding: 15px 18px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    summary.faq-q::-webkit-details-marker {
+      display: none;
+    }
+    .faq-chevron {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      transition: transform 0.2s ease;
+    }
+    details.faq-item[open] .faq-chevron {
+      transform: rotate(180deg);
+    }
+    .faq-body {
+      padding: 0 18px 16px;
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.65;
+      border-top: 1px solid #eef1f4;
+      padding-top: 12px;
+    }
+    .faq-body p + p {
+      margin-top: 8px;
+    }
+    .faq-steps {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: var(--accent-soft);
+      border: 1px solid #d5ebd0;
+      border-radius: 10px;
+      color: var(--accent-dark);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 16px 14px 48px;
+      }
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding-bottom: 20px;
+      }
+      .hero {
+        padding: 28px 18px;
+        border-radius: 20px;
+      }
+      .cta-row {
+        flex-direction: column;
+      }
+      .cta-row a {
+        width: 100%;
+      }
+      .faq-section {
+        padding: 18px 16px;
+      }
+      summary.faq-q {
+        padding: 13px 14px;
+        font-size: 14px;
+      }
+      .faq-body {
+        padding: 10px 14px 14px;
+      }
+    }
 
     footer {
       margin-top: 36px;
@@ -214,6 +349,7 @@
       </a>
       <nav>
         <a class="nav-link" href="#install">설치 안내</a>
+        <a class="nav-link" href="#install-faq">실행 안내</a>
         <a class="nav-link" href="#features">주요 기능</a>
         <a class="nav-link" href="./privacy.html">개인정보처리방침</a>
       </nav>
@@ -235,6 +371,9 @@
           모든 릴리즈 버전 보기
         </a>
       </div>
+      <div class="hero-tip">
+        ※ 처음 실행 시 Windows 안내창이 뜨면 <strong>[추가 정보] → [실행]</strong>을 눌러주세요.
+      </div>
       <div class="hero-note">
         지원 환경: Windows 10 / 11 (64bit) · 스마트폰 앱은 Google Play 스토어에서 <strong>매실</strong>을 설치하세요.
       </div>
@@ -245,8 +384,11 @@
         <div class="step-num">1</div>
         <h2>PC 버전 압축 해제 &amp; 실행</h2>
         <p>
-          <strong>Maesil-PC-Windows.zip</strong> 파일을 다운로드해 원하는 폴더에 압축을 푼 뒤 <code>매실.exe</code>를 실행하세요. 기본 공유폴더(<code>MaesilShare</code>)가 자동 생성됩니다.
+          다운로드한 <strong>Maesil-PC-Windows.zip</strong> 파일 위에서 <strong>우클릭 → [모두 압축 풀기]</strong>를 먼저 실행한 뒤, 풀린 폴더 안의 <code>매실.exe</code>를 실행하세요. 기본 공유폴더(<code>MaesilShare</code>)가 자동 생성됩니다.
         </p>
+        <div class="step-tip">
+          <strong>꼭 먼저 압축을 풀어주세요!</strong> 압축 파일(.zip) 안에서 바로 실행하면 오류가 발생할 수 있습니다.
+        </div>
       </div>
       <div class="card">
         <div class="step-num">2</div>
@@ -261,6 +403,44 @@
         <p>
           앱 우측 하단 <strong>+</strong> 버튼으로 사진·영상·파일을 PC로 원본 전송하면 휴대폰 원본 자동 삭제 옵션으로 저장 공간을 즉시 확보할 수 있습니다.
         </p>
+      </div>
+    </section>
+
+    <section id="install-faq" class="faq-section">
+      <div class="faq-header">
+        <h2>설치 시 자주 묻는 안내 (처음 실행할 때 뜨는 창)</h2>
+        <p>처음 실행할 때 Windows 기본 안내창이 나타날 수 있으며, 아래 순서대로 한 번만 확인해 주시면 정상 실행됩니다.</p>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary class="faq-q">
+            <span>1. "Windows의 PC 보호" 파란 안내창이 뜰 때 (SmartScreen)</span>
+            <span class="faq-chevron" aria-hidden="true">▾</span>
+          </summary>
+          <div class="faq-body">
+            <p>
+              개인 개발자가 새로 배포한 무료 프로그램은 초기 인증 이력이 충분히 쌓이기 전까지 Windows 기본 안내창이 표시될 수 있습니다. 바이러스나 악성코드가 아니니 안심하고 실행하셔도 됩니다.
+            </p>
+            <div class="faq-steps">
+              진행 순서: 파란 창 왼쪽의 [추가 정보] 클릭 → 하단에 나타나는 [실행] 버튼 클릭
+            </div>
+          </div>
+        </details>
+
+        <details class="faq-item" open>
+          <summary class="faq-q">
+            <span>2. "Windows 보안 알림 (방화벽)" 안내창이 뜰 때</span>
+            <span class="faq-chevron" aria-hidden="true">▾</span>
+          </summary>
+          <div class="faq-body">
+            <p>
+              집 안 Wi-Fi에서 스마트폰과 PC가 외부 서버를 거치지 않고 직접 사진·영상을 주고받기 위해 필요한 로컬 네트워크 통신 권한 안내입니다.
+            </p>
+            <div class="faq-steps">
+              진행 순서: '개인 네트워크' 체크를 유지한 상태로 [액세스 허용] 버튼 클릭
+            </div>
+          </div>
+        </details>
       </div>
     </section>
 
