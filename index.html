@@ -988,13 +988,14 @@
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.2s ease, visibility 0.2s ease;
+      transition: opacity 0.2s ease, visibility 0s linear 0.2s;
     }
 
     .qr-modal.open {
       opacity: 1;
       visibility: visible;
       pointer-events: auto;
+      transition: opacity 0.2s ease, visibility 0s;
     }
 
     .qr-modal-card {
@@ -1567,7 +1568,10 @@
         if (!focusables.length) return;
         const first = focusables[0];
         const last = focusables[focusables.length - 1];
-        if (event.shiftKey && document.activeElement === first) {
+        if (!modal.contains(document.activeElement)) {
+          event.preventDefault();
+          first.focus();
+        } else if (event.shiftKey && document.activeElement === first) {
           event.preventDefault();
           last.focus();
         } else if (!event.shiftKey && document.activeElement === last) {
