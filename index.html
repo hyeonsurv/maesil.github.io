@@ -149,6 +149,13 @@
       transform: translateY(-1px);
     }
 
+    .nav-copy-btn {
+      display: none;
+      border: 0;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
     /* Hero Section */
     .hero {
       padding: 84px 0 96px;
@@ -231,6 +238,31 @@
       transform: translateY(-1px);
     }
 
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 52px;
+      padding: 0 24px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-size: 15.5px;
+      font-weight: 600;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--text-muted);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline svg {
+      flex-shrink: 0;
+    }
+
     .link-subtle {
       display: inline-flex;
       align-items: center;
@@ -263,6 +295,46 @@
     .hero-meta-tip strong {
       color: var(--text-secondary);
       font-weight: 600;
+    }
+
+    .hero-copy-btn {
+      display: none;
+    }
+
+    .hero-mobile-note {
+      display: none;
+      padding: 13px 16px;
+      border-radius: 16px;
+      background: var(--green-soft);
+      border: 1px solid var(--green-tint);
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.55;
+      color: var(--text);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      z-index: 200;
+      max-width: calc(100% - 36px);
+      padding: 12px 20px;
+      border-radius: 999px;
+      background: var(--dark);
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 600;
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, 12px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
     }
 
     /* Hero Right Visual */
@@ -768,7 +840,7 @@
         align-items: stretch;
         gap: 10px;
       }
-      .btn-dark {
+      .btn-dark, .btn-outline {
         width: 100%;
         font-size: 14.5px;
         padding: 0 18px;
@@ -797,6 +869,109 @@
         max-width: 100%;
       }
     }
+
+    /* Mobile download guide: narrow screens or mobile devices */
+    @media (max-width: 720px) {
+      .nav-cta-download { display: none; }
+      .nav-copy-btn { display: inline-flex; }
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+      .hero-mobile-note { display: block; order: 1; }
+      .hero-copy-btn {
+        display: inline-flex;
+        order: 2;
+        width: 100%;
+        font-size: 14.5px;
+        padding: 0 18px;
+      }
+      .hero-play {
+        order: 3;
+        width: 100%;
+        font-size: 14.5px;
+        padding: 0 18px;
+      }
+      .hero-download {
+        order: 4;
+        width: auto;
+        height: auto;
+        padding: 8px 4px;
+        border-radius: 0;
+        background: none;
+        color: var(--text-secondary);
+        font-size: 13.5px;
+        font-weight: 600;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      .hero-download:hover {
+        opacity: 1;
+        transform: none;
+        color: var(--text);
+      }
+      .hero-download svg {
+        width: 14px;
+        height: 14px;
+      }
+      .hero-actions .link-subtle {
+        order: 5;
+        justify-content: center;
+        font-size: 14px;
+      }
+    }
+
+    html.is-mobile .nav-cta-download { display: none; }
+    html.is-mobile .nav-copy-btn { display: inline-flex; }
+    html.is-mobile .hero-mobile-note { display: block; order: 1; }
+    html.is-mobile .hero-copy-btn {
+      display: inline-flex;
+      order: 2;
+      width: 100%;
+      height: 52px;
+      font-size: 14.5px;
+      padding: 0 18px;
+    }
+    html.is-mobile .hero-play {
+      order: 3;
+      width: 100%;
+      height: 52px;
+      font-size: 14.5px;
+      padding: 0 18px;
+    }
+    html.is-mobile .hero-actions {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+    }
+    html.is-mobile .hero-download {
+      order: 4;
+      width: auto;
+      height: auto;
+      padding: 8px 4px;
+      border-radius: 0;
+      background: none;
+      color: var(--text-secondary);
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    html.is-mobile .hero-download:hover {
+      opacity: 1;
+      transform: none;
+      color: var(--text);
+    }
+    html.is-mobile .hero-download svg {
+      width: 14px;
+      height: 14px;
+    }
+    html.is-mobile .hero-actions .link-subtle {
+      order: 5;
+      justify-content: center;
+      font-size: 14px;
+    }
   </style>
 </head>
 <body>
@@ -805,7 +980,7 @@
       <a class="brand" href="./index.html">
         <img src="./logo.png" alt="매실 로고" />
         <span>매실</span>
-        <span class="version-pill">v2.1.0</span>
+        <span class="version-pill" title="최신 PC 버전">v2.7.0.1</span>
       </a>
       <div class="nav-right">
         <nav class="nav-links" aria-label="주요 메뉴">
@@ -813,9 +988,12 @@
           <a class="nav-link" href="#install">설치 안내</a>
           <a class="nav-link" href="#faq">자주 묻는 질문</a>
         </nav>
-        <a class="nav-cta" href="https://github.com/hyeonsurv/maesil.github.io/releases/latest/download/Maesil-Setup.exe">
+        <a class="nav-cta nav-cta-download" href="https://github.com/hyeonsurv/maesil.github.io/releases/latest/download/Maesil-Setup.exe">
           다운로드
         </a>
+        <button class="nav-cta nav-copy-btn" type="button" data-copy-pc-url>
+          PC용 주소 복사
+        </button>
       </div>
     </div>
   </header>
@@ -833,7 +1011,8 @@
             매달 구독료 없이 사진과 영상을 원본 그대로 내 PC에 보관하고 폰 용량을 비우세요.
           </p>
           <div class="hero-actions">
-            <a class="btn-dark" href="https://github.com/hyeonsurv/maesil.github.io/releases/latest/download/Maesil-Setup.exe">
+            <p class="hero-mobile-note">스마트폰에서는 설치 파일이 열리지 않아요. PC 브라우저에서 열어 설치 파일을 받아주세요.</p>
+            <a class="btn-dark hero-download" href="https://github.com/hyeonsurv/maesil.github.io/releases/latest/download/Maesil-Setup.exe">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M12 3v12" />
                 <path d="m7 11 5 5 5-5" />
@@ -841,6 +1020,15 @@
               </svg>
               Windows 설치 파일 다운로드 (.exe)
             </a>
+            <a class="btn-outline hero-play" href="https://play.google.com/store/apps/details?id=com.hyeonsurv.maesil" target="_blank" rel="noopener noreferrer">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M8 5.2v13.6L19 12 8 5.2z" />
+              </svg>
+              Google Play에서 받기
+            </a>
+            <button class="btn-dark hero-copy-btn" type="button" data-copy-pc-url>
+              PC용 주소 복사
+            </button>
             <a class="link-subtle" href="https://github.com/hyeonsurv/maesil.github.io/releases/latest">
               릴리즈 보기 →
             </a>
@@ -944,7 +1132,7 @@
               </div>
               <div class="bento-price-aside">
                 <div class="bento-price-big">월 0원</div>
-                <div class="bento-price-sub">기본 무료 · 평생 13,000원</div>
+                <div class="bento-price-sub">광고 제거 옵션<br />월 1,000원 / 평생 13,000원</div>
               </div>
             </div>
           </article>
@@ -1051,14 +1239,17 @@
 
   <footer class="footer">
     <div class="footer-inner">
-      <div>운영자: 이규현 · 문의: <a href="mailto:hyeonsurv@gmail.com">hyeonsurv@gmail.com</a></div>
+      <div>운영자: 윤파파소프트 · 문의: <a href="mailto:hyeonsurv@gmail.com">hyeonsurv@gmail.com</a></div>
       <div class="footer-links">
         <a href="./terms.html">서비스 이용약관</a>
         <a href="./privacy.html">개인정보처리방침</a>
+        <a href="https://play.google.com/store/apps/details?id=com.hyeonsurv.maesil" target="_blank" rel="noopener noreferrer">Google Play</a>
         <a href="https://github.com/hyeonsurv/maesil.github.io" target="_blank" rel="noopener noreferrer">GitHub 저장소</a>
       </div>
     </div>
   </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
     document.querySelectorAll('.faq-trigger').forEach((btn) => {
@@ -1069,6 +1260,92 @@
         btn.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
       });
     });
+
+    // 최신 릴리즈 태그로 버전 표시 (실패하면 HTML에 적힌 기본값 유지)
+    (function () {
+      const pill = document.querySelector('.version-pill');
+      if (!pill || !window.fetch) return;
+      const formatTag = (tag) => {
+        const raw = String(tag || '').trim();
+        if (!raw) return '';
+        const body = raw.replace(/^[vV]\s*\.?\s*/, '');
+        return /^[0-9]/.test(body) ? 'v' + body : raw;
+      };
+      fetch('https://api.github.com/repos/hyeonsurv/maesil.github.io/releases/latest', {
+        headers: { Accept: 'application/vnd.github+json' },
+        cache: 'no-store'
+      })
+        .then((res) => (res.ok ? res.json() : Promise.reject(new Error('release fetch failed'))))
+        .then((data) => {
+          const label = formatTag(data && data.tag_name);
+          if (label) {
+            pill.textContent = label;
+            pill.title = '최신 PC 버전 ' + label;
+          }
+        })
+        .catch(() => {});
+    })();
+
+    // 모바일(스마트폰·태블릿)에서는 .exe 대신 PC 주소 복사를 안내
+    (function () {
+      const ua = navigator.userAgent || '';
+      const isTouchMac = /Macintosh/i.test(ua) && navigator.maxTouchPoints > 1;
+      if (/Android|iPhone|iPad|iPod|Mobile/i.test(ua) || isTouchMac) {
+        document.documentElement.classList.add('is-mobile');
+      }
+    })();
+
+    // PC용 주소 복사
+    (function () {
+      const PC_URL = 'https://hyeonsurv.github.io/maesil.github.io/';
+      const toast = document.getElementById('toast');
+      let toastTimer = null;
+
+      const showToast = (message) => {
+        if (!toast) return;
+        toast.textContent = message;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
+      };
+
+      const fallbackCopy = (text) => {
+        const field = document.createElement('textarea');
+        field.value = text;
+        field.setAttribute('readonly', '');
+        field.style.position = 'fixed';
+        field.style.top = '-1000px';
+        document.body.appendChild(field);
+        field.select();
+        try {
+          document.execCommand('copy');
+        } catch (e) {}
+        document.body.removeChild(field);
+      };
+
+      const copyText = (text) => {
+        if (navigator.clipboard && window.isSecureContext) {
+          return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+        }
+        fallbackCopy(text);
+        return Promise.resolve();
+      };
+
+      document.querySelectorAll('[data-copy-pc-url]').forEach((btn) => {
+        const originalLabel = btn.textContent.trim();
+        let labelTimer = null;
+        btn.addEventListener('click', () => {
+          copyText(PC_URL).then(() => {
+            showToast('PC 주소를 복사했어요. PC 브라우저에 붙여넣어 열어주세요.');
+            btn.textContent = '복사됨';
+            clearTimeout(labelTimer);
+            labelTimer = setTimeout(() => {
+              btn.textContent = originalLabel;
+            }, 2000);
+          });
+        });
+      });
+    })();
   </script>
 </body>
 </html>
