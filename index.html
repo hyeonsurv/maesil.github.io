@@ -24,6 +24,8 @@
       --green: #2E8B3C;
       --green-soft: #ECF5ED;
       --green-tint: #D7EAD9;
+      --cta-green: #265A35;
+      --cta-green-hover: #1E4A2B;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -136,24 +138,17 @@
       height: 38px;
       padding: 0 18px;
       border-radius: 999px;
-      background: var(--dark);
+      background: var(--cta-green);
       color: #FFFFFF;
       font-size: 13.5px;
       font-weight: 600;
-      transition: opacity 0.16s ease, transform 0.16s ease;
+      transition: background-color 0.16s ease, transform 0.16s ease;
       flex-shrink: 0;
     }
 
     .nav-cta:hover {
-      opacity: 0.9;
+      background: var(--cta-green-hover);
       transform: translateY(-1px);
-    }
-
-    .nav-copy-btn {
-      display: none;
-      border: 0;
-      cursor: pointer;
-      font-family: inherit;
     }
 
     /* Hero Section */
@@ -226,15 +221,15 @@
       height: 52px;
       padding: 0 26px;
       border-radius: 999px;
-      background: var(--dark);
+      background: var(--cta-green);
       color: #FFFFFF;
       font-size: 15.5px;
       font-weight: 600;
-      transition: transform 0.18s ease, opacity 0.18s ease;
+      transition: background-color 0.18s ease, transform 0.18s ease;
     }
 
     .btn-dark:hover {
-      opacity: 0.92;
+      background: var(--cta-green-hover);
       transform: translateY(-1px);
     }
 
@@ -873,7 +868,6 @@
     /* Mobile download guide: narrow screens or mobile devices */
     @media (max-width: 720px) {
       .nav-cta-download { display: none; }
-      .nav-copy-btn { display: inline-flex; }
       .hero-actions {
         flex-direction: column;
         align-items: stretch;
@@ -923,7 +917,6 @@
     }
 
     html.is-mobile .nav-cta-download { display: none; }
-    html.is-mobile .nav-copy-btn { display: inline-flex; }
     html.is-mobile .hero-mobile-note { display: block; order: 1; }
     html.is-mobile .hero-copy-btn {
       display: inline-flex;
@@ -1124,7 +1117,7 @@
       <a class="brand" href="./index.html">
         <img src="./logo.png" alt="매실 로고" />
         <span>매실</span>
-        <span class="version-pill" title="최신 PC 버전">v2.7.0.1</span>
+        <span class="version-pill" title="최신 PC 버전">v2.8.0</span>
       </a>
       <div class="nav-right">
         <nav class="nav-links" aria-label="주요 메뉴">
@@ -1135,9 +1128,6 @@
         <a class="nav-cta nav-cta-download" href="https://github.com/hyeonsurv/maesil.github.io/releases/latest/download/Maesil-Setup.exe">
           다운로드
         </a>
-        <button class="nav-cta nav-copy-btn" type="button" data-copy-pc-url>
-          PC용 주소 복사
-        </button>
       </div>
     </div>
   </header>
