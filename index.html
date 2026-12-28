@@ -16,6 +16,9 @@
           navLabel: '주요 메뉴',
           navChangelog: '업데이트 내역',
           navSupport: '문의·건의',
+          pricingToggleLabel: '요금제 보기',
+          compareYes: '포함',
+          compareNo: '미포함',
           brandAlt: '매실 로고',
           phoneAlt: '매실 안드로이드 앱 갤러리 화면 예시',
           stepAlt1: 'Windows의 PC 보호 화면에서 추가 정보 클릭',
@@ -180,6 +183,9 @@
           navLabel: 'Main menu',
           navChangelog: 'Changelog',
           navSupport: 'Support',
+          pricingToggleLabel: 'Pricing plan',
+          compareYes: 'Included',
+          compareNo: 'Not included',
           brandAlt: 'Maesil logo',
           phoneAlt: 'Maesil Android app gallery screen',
           stepAlt1: 'Click More info on the Windows protected your PC screen',
@@ -344,6 +350,9 @@
           navLabel: 'メインメニュー',
           navChangelog: '更新履歴',
           navSupport: 'お問い合わせ',
+          pricingToggleLabel: '料金プラン',
+          compareYes: 'あり',
+          compareNo: 'なし',
           brandAlt: 'Maesil ロゴ',
           phoneAlt: 'Maesil Android アプリのギャラリー画面',
           stepAlt1: 'Windows の保護画面で [詳細情報] をクリック',
@@ -1376,7 +1385,7 @@
       .steps-grid {
         grid-template-columns: minmax(0, 1fr);
       }
-      /* 5-item nav (KO/EN/JA) no longer fits one row below 960px; hide links with the hero breakpoint */
+      /* 6-item nav (KO/EN/JA) no longer fits one row below 960px; hide links with the hero breakpoint */
       .nav-links {
         display: none;
       }
@@ -2030,10 +2039,449 @@
       }
     }
 
+
+    /* Pricing (요금제) */
+    .pricing .section-title {
+      margin-bottom: 24px;
+    }
+
+    .pricing-controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px 16px;
+      margin-bottom: 28px;
+    }
+
+    .pricing-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      max-width: 100%;
+    }
+
+    .pricing-toggle-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      border: 0;
+      background: none;
+      padding: 9px 20px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      color: var(--text-secondary);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .pricing-toggle-btn:hover {
+      color: var(--text);
+    }
+
+    .pricing-toggle-btn[aria-pressed="true"] {
+      background: var(--cta-green);
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .pricing-toggle-btn:focus-visible {
+      outline: 2px solid var(--green);
+      outline-offset: 2px;
+    }
+
+    .pricing-helper {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+
+    .pricing[data-plan="lifetime"] .plan-monthly,
+    .pricing[data-plan="monthly"] .plan-lifetime {
+      display: none !important;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .pricing-grid > * {
+      min-width: 0;
+    }
+
+    .pricing-card {
+      display: flex;
+      flex-direction: column;
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: 0 1px 2px rgba(22, 26, 23, 0.03);
+    }
+
+    .pricing-card-featured {
+      border-color: var(--green-tint);
+      box-shadow: 0 14px 36px rgba(38, 90, 53, 0.08);
+    }
+
+    .pricing-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .pricing-card-name {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.35;
+      color: var(--text);
+    }
+
+    .pricing-plan-pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--green);
+      background: var(--green-soft);
+      border: 1px solid var(--green-tint);
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .pricing-price {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 4px 8px;
+      margin-bottom: 22px;
+    }
+
+    .pricing-amount {
+      font-size: clamp(34px, 4.2vw, 46px);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.035em;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .pricing-period {
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .pricing-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+
+    .pricing-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    .pricing-list li > span:last-child {
+      min-width: 0;
+    }
+
+    .pricing-check {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      margin-top: 1px;
+      border-radius: 50%;
+      background: var(--green-soft);
+      color: var(--green);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pricing-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 50px;
+      padding: 10px 20px;
+      margin-top: auto;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      text-align: center;
+      cursor: pointer;
+      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .pricing-btn-primary {
+      background: var(--cta-green);
+      color: #FFFFFF;
+    }
+
+    .pricing-btn-primary:hover {
+      background: var(--cta-green-hover);
+      transform: translateY(-1px);
+    }
+
+    .pricing-btn-outline {
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+    }
+
+    .pricing-btn-outline:hover {
+      border-color: var(--text-muted);
+      transform: translateY(-1px);
+    }
+
+    .pricing-btn:focus-visible {
+      outline: 2px solid var(--green);
+      outline-offset: 2px;
+    }
+
+    .pricing-note {
+      margin-top: 12px;
+      min-height: 3.1em;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+
+    /* Pricing comparison table (무료 vs 멤버십) */
+    .pricing-compare {
+      margin-top: 44px;
+      max-width: 860px;
+    }
+
+    .pricing-compare-title {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.4;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+
+    .compare-wrap {
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      overflow: hidden;
+      background: #FFFFFF;
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-family: inherit;
+    }
+
+    .compare-table col.compare-col-free { width: 130px; }
+    .compare-table col.compare-col-member { width: 160px; }
+
+    .compare-table thead th {
+      padding: 14px 16px;
+      text-align: left;
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.35;
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--border-strong);
+      background: #FFFFFF;
+    }
+
+    .compare-table thead th.compare-col-free,
+    .compare-table thead th.compare-col-member {
+      text-align: center;
+    }
+
+    .compare-table thead th.compare-col-member {
+      color: var(--cta-green);
+    }
+
+    .compare-table .compare-col-member {
+      background: #F4FAF5;
+    }
+
+    .compare-table tbody th[scope="row"] {
+      padding: 11px 16px;
+      text-align: left;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      line-height: 1.5;
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .compare-table tbody td {
+      padding: 11px 8px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .compare-table tbody tr:last-child th[scope="row"],
+    .compare-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .compare-table .compare-group th {
+      padding: 8px 16px;
+      text-align: left;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.4;
+      color: var(--green);
+      background: var(--bg-mint);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .compare-table .compare-group:first-child th,
+    .compare-table .compare-group:first-child td {
+      border-top: 0;
+    }
+
+    .compare-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      vertical-align: middle;
+    }
+
+    .compare-yes {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .compare-col-member .compare-yes {
+      background: #DCEDE0;
+      color: var(--cta-green);
+    }
+
+    .compare-no {
+      color: var(--text-muted);
+      opacity: 0.55;
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1;
+    }
+
+    @media (max-width: 900px) {
+      .pricing-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .pricing-controls {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        margin-bottom: 22px;
+      }
+      .pricing-toggle {
+        display: flex;
+        width: 100%;
+      }
+      .pricing-toggle-btn {
+        flex: 1 1 0;
+        padding: 9px 10px;
+        text-align: center;
+      }
+      .pricing-helper {
+        text-align: center;
+      }
+      .pricing-card {
+        padding: 22px;
+        border-radius: 20px;
+      }
+      .pricing-btn {
+        font-size: 14.5px;
+      }
+      .pricing-compare {
+        margin-top: 28px;
+      }
+      .pricing-compare-title {
+        font-size: 16px;
+        margin-bottom: 12px;
+      }
+      .compare-wrap {
+        border-radius: 16px;
+      }
+      .compare-table col.compare-col-free { width: 52px; }
+      .compare-table col.compare-col-member { width: 92px; }
+      .compare-table thead th {
+        padding: 11px 4px;
+        font-size: 11px;
+        letter-spacing: -0.03em;
+        white-space: nowrap;
+      }
+      .compare-table thead th:first-child {
+        padding-left: 12px;
+        font-size: 12.5px;
+      }
+      .compare-table tbody th[scope="row"] {
+        padding: 10px 8px 10px 12px;
+        font-size: 12.5px;
+        line-height: 1.45;
+      }
+      .compare-table tbody td {
+        padding: 10px 4px;
+      }
+      .compare-table .compare-group th {
+        padding: 7px 12px;
+        font-size: 11.5px;
+      }
+      .compare-mark {
+        width: 20px;
+        height: 20px;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .qr-modal, .qr-modal-card, .qr-modal-link { transition: none; }
       .changelog-tab, .changelog-more, .changelog-more-arrow { transition: none; }
       .support-card, .support-card-arrow, .support-copy { transition: none; }
+      .pricing-toggle-btn, .pricing-btn { transition: none; }
     }
   </style>
 </head>
@@ -2050,6 +2498,7 @@
       <div class="nav-right">
         <nav class="nav-links" aria-label="주요 메뉴" data-i18n-aria="navLabel">
           <a class="nav-link" href="#features"><span data-l="ko">기능</span><span data-l="en">Features</span><span data-l="ja">機能</span></a>
+          <a class="nav-link" href="#pricing"><span data-l="ko">요금</span><span data-l="en">Pricing</span><span data-l="ja">料金</span></a>
           <a class="nav-link" href="#install"><span data-l="ko">설치 안내</span><span data-l="en">Setup</span><span data-l="ja">セットアップ</span></a>
           <a class="nav-link" href="#changelog"><span data-i18n="navChangelog">업데이트 내역</span></a>
           <a class="nav-link" href="#faq"><span data-l="ko">자주 묻는 질문</span><span data-l="en">FAQ</span><span data-l="ja">よくある質問</span></a>
@@ -2330,6 +2779,359 @@
             <p data-l="ja">
               写真・動画を PC に送り、スマホの原本を自動削除するオプションで保存容量を空けられます。
             </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!--
+      Pricing
+      TODO: wire maesil://membership deep link after Android v3.0.1
+    -->
+    <section id="pricing" class="section pricing" data-plan="lifetime">
+      <div class="container">
+        <div class="section-eyebrow">PRICING</div>
+        <h2 class="section-title">
+          <span data-l="ko">무료로 시작하고, 필요할 때만 멤버십</span>
+          <span data-l="en">Start free, add membership only when you need it</span>
+          <span data-l="ja">無料で始めて、必要なときだけメンバーシップ</span>
+        </h2>
+
+        <div class="pricing-controls">
+          <div class="pricing-toggle" role="group" aria-label="요금제 보기" data-i18n-aria="pricingToggleLabel">
+            <button class="pricing-toggle-btn" type="button" data-pricing-plan="monthly" aria-pressed="false">
+              <span data-l="ko">월간</span><span data-l="en">Monthly</span><span data-l="ja">月額</span>
+            </button>
+            <button class="pricing-toggle-btn" type="button" data-pricing-plan="lifetime" aria-pressed="true">
+              <span data-l="ko">평생 소장</span><span data-l="en">Lifetime</span><span data-l="ja">買い切り</span>
+            </button>
+          </div>
+          <p class="pricing-helper">
+            <span class="plan-lifetime" data-l="ko">구독 없이 한 번 결제로 계속 사용</span>
+            <span class="plan-lifetime" data-l="en">One-time payment, no subscription</span>
+            <span class="plan-lifetime" data-l="ja">サブスクなし、一回の決済でずっと使えます</span>
+            <span class="plan-monthly" data-l="ko">매달 결제 · 언제든 해지</span>
+            <span class="plan-monthly" data-l="en">Billed monthly · cancel anytime</span>
+            <span class="plan-monthly" data-l="ja">毎月決済 · いつでも解約可能</span>
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="pricing-card">
+            <div class="pricing-card-head">
+              <h3 class="pricing-card-name">
+                <span data-l="ko">무료</span><span data-l="en">Free</span><span data-l="ja">無料</span>
+              </h3>
+            </div>
+            <div class="pricing-price">
+              <span class="pricing-amount" data-l="ko">₩0</span>
+              <span class="pricing-amount" data-l="en">$0</span>
+              <span class="pricing-amount" data-l="ja">¥0</span>
+            </div>
+            <ul class="pricing-list">
+              <li>
+                <span class="pricing-check" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></span>
+                <span data-l="ko">폰 ↔ PC Wi-Fi 원본 사진·영상 전송</span>
+                <span data-l="en">Phone ↔ PC original photo &amp; video transfer over Wi-Fi</span>
+                <span data-l="ja">スマホ ↔ PC を Wi-Fi でつなぎ、写真・動画を原本のまま転送</span>
+              </li>
+              <li>
+                <span class="pricing-check" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></span>
+                <span data-l="ko">날짜·장소별 폴더 보기 · 용량 큰 파일 조회</span>
+                <span data-l="en">Browse by date &amp; place · view large files</span>
+                <span data-l="ja">日付・場所ごとのフォルダ表示 · 容量の大きいファイル閲覧</span>
+              </li>
+              <li>
+                <span class="pricing-check" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></span>
+                <span data-l="ko">PC → 폰 파일 보내기 · 폴더 추가하기</span>
+                <span data-l="en">Send files from PC to phone · add folders</span>
+                <span data-l="ja">PC → スマホへのファイル送信 · フォルダ追加</span>
+              </li>
+              <li>
+                <span class="pricing-check" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></span>
+                <span data-l="ko">PC 화면 잠금 (PIN)</span>
+                <span data-l="en">Lock the PC window with a PIN</span>
+                <span data-l="ja">PC 画面のロック (PIN)</span>
+              </li>
+            </ul>
+            <a class="pricing-btn pricing-btn-outline" href="https://github.com/hyeonsurv/maesil.github.io/releases/latest/download/Maesil-Setup.exe" data-pricing-free-cta>
+              <span data-l="ko">무료로 시작하기</span><span data-l="en">Start for free</span><span data-l="ja">無料ではじめる</span>
+            </a>
+            <p class="pricing-note">
+              <span data-l="ko">Windows PC · Android 앱 모두 무료</span>
+              <span data-l="en">Free on Windows PC and Android</span>
+              <span data-l="ja">Windows PC・Android アプリともに無料</span>
+            </p>
+          </article>
+
+          <article class="pricing-card pricing-card-featured">
+            <div class="pricing-card-head">
+              <h3 class="pricing-card-name">
+                <span data-l="ko">멤버십</span><span data-l="en">Membership</span><span data-l="ja">メンバーシップ</span>
+              </h3>
+              <span class="pricing-plan-pill">
+                <span class="plan-lifetime" data-l="ko">평생 소장</span>
+                <span class="plan-lifetime" data-l="en">Lifetime</span>
+                <span class="plan-lifetime" data-l="ja">買い切り</span>
+                <span class="plan-monthly" data-l="ko">월간</span>
+                <span class="plan-monthly" data-l="en">Monthly</span>
+                <span class="plan-monthly" data-l="ja">月額</span>
+              </span>
+            </div>
+            <div class="pricing-price plan-lifetime">
+              <span class="pricing-amount" data-l="ko">₩13,000</span>
+              <span class="pricing-amount" data-l="en">$9.99</span>
+              <span class="pricing-amount" data-l="ja">¥1,750</span>
+              <span class="pricing-period" data-l="ko">/ 1회 결제</span>
+              <span class="pricing-period" data-l="en">/ one-time</span>
+              <span class="pricing-period" data-l="ja">/ 買い切り</span>
+            </div>
+            <div class="pricing-price plan-monthly">
+              <span class="pricing-amount" data-l="ko">₩1,000</span>
+              <span class="pricing-amount" data-l="en">$0.79</span>
+              <span class="pricing-amount" data-l="ja">¥130</span>
+              <span class="pricing-period" data-l="ko">/ 월</span>
+              <span class="pricing-period" data-l="en">/ mo</span>
+              <span class="pricing-period" data-l="ja">/ 月</span>
+            </div>
+            <ul class="pricing-list">
+              <li>
+                <span class="pricing-check" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></span>
+                <span data-l="ko">무료의 모든 기능 포함 · 광고 제거</span>
+                <span data-l="en">Everything in Free · no ads</span>
+                <span data-l="ja">無料の全機能を含む · 広告なし</span>
+              </li>
+              <li>
+                <span class="pricing-check" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></span>
+                <span data-l="ko">내 PC AI (주제별 분류 · 사진 검색 · 사람별 묶기)</span>
+                <span data-l="en">On-PC AI (topic sorting · photo search · group by person)</span>
+                <span data-l="ja">自分の PC で AI (トピック分類 · 写真検索 · 人物ごとにまとめる)</span>
+              </li>
+              <li>
+                <span class="pricing-check" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></span>
+                <span data-l="ko">비슷한 사진·영상 정리 · 흐린·어두운 사진 찾기</span>
+                <span data-l="en">Tidy up similar photos &amp; videos · find blurry or dark shots</span>
+                <span data-l="ja">似た写真・動画を整理 · ブレ・暗い写真の検出</span>
+              </li>
+              <li>
+                <span class="pricing-check" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></span>
+                <span data-l="ko">사진 지도 · 외장하드 백업</span>
+                <span data-l="en">Photo map · external drive backup</span>
+                <span data-l="ja">写真マップ · 外付け HDD バックアップ</span>
+              </li>
+              <li>
+                <span class="pricing-check" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></span>
+                <span data-l="ko">자동 백업 · 연·월별 폴더 자동 정리</span>
+                <span data-l="en">Auto backup · yearly and monthly folder organization</span>
+                <span data-l="ja">自動バックアップ · 年別・月別フォルダ自動整理</span>
+              </li>
+            </ul>
+            <a class="pricing-btn pricing-btn-primary" href="https://play.google.com/store/apps/details?id=com.hyeonsurv.maesil" target="_blank" rel="noopener noreferrer" data-play-link data-membership-cta>
+              <!-- TODO: wire maesil://membership deep link after Android v3.0.1 -->
+              <span class="plan-lifetime">
+                <span data-l="ko">평생 소장 시작하기</span>
+                <span data-l="en">Get Lifetime</span>
+                <span data-l="ja">買い切りではじめる</span>
+              </span>
+              <span class="plan-monthly">
+                <span data-l="ko">월간 멤버십 시작하기</span>
+                <span data-l="en">Start Monthly</span>
+                <span data-l="ja">月額メンバーシップをはじめる</span>
+              </span>
+            </a>
+            <p class="pricing-note">
+              <span data-l="ko">Google Play 앱에서 결제되며 PC 연결 시 자동 적용됩니다.</span>
+              <span data-l="en">Billed through Google Play and applied automatically when your PC connects.</span>
+              <span data-l="ja">Google Play アプリで決済され、PC 接続時に自動で反映されます。</span>
+            </p>
+          </article>
+        </div>
+
+        <div class="pricing-compare">
+          <h3 class="pricing-compare-title">
+            <span data-l="ko">무료 vs 멤버십 기능 비교</span>
+            <span data-l="en">Free vs Membership comparison</span>
+            <span data-l="ja">無料とメンバーシップの機能比較</span>
+          </h3>
+          <div class="compare-wrap">
+            <table class="compare-table">
+              <colgroup>
+                <col class="compare-col-feature" />
+                <col class="compare-col-free" />
+                <col class="compare-col-member" />
+              </colgroup>
+              <thead>
+                <tr>
+                  <th scope="col">
+                    <span data-l="ko">기능</span>
+                    <span data-l="en">Feature</span>
+                    <span data-l="ja">機能</span>
+                  </th>
+                  <th scope="col" class="compare-col-free">
+                    <span data-l="ko">무료</span>
+                    <span data-l="en">Free</span>
+                    <span data-l="ja">無料</span>
+                  </th>
+                  <th scope="col" class="compare-col-member">
+                    <span data-l="ko">멤버십</span>
+                    <span data-l="en">Membership</span>
+                    <span data-l="ja">メンバーシップ</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="compare-group">
+                  <th colspan="2" scope="colgroup">
+                    <span data-l="ko">전송 · 기본</span>
+                    <span data-l="en">Transfer &amp; basics</span>
+                    <span data-l="ja">転送・基本</span>
+                  </th>
+                  <td class="compare-col-member" aria-hidden="true"></td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <span data-l="ko">폰 ↔ PC Wi-Fi 원본 사진·영상 전송</span>
+                    <span data-l="en">Phone ↔ PC original photo &amp; video transfer over Wi-Fi</span>
+                    <span data-l="ja">スマホ ↔ PC を Wi-Fi でつなぎ、写真・動画を原本のまま転送</span>
+                  </th>
+                  <td><span class="compare-mark compare-yes" role="img" aria-label="포함" data-i18n-aria="compareYes"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></span></td>
+                  <td class="compare-col-member"><span class="compare-mark compare-yes" role="img" aria-label="포함" data-i18n-aria="compareYes"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></span></td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <span data-l="ko">PC → 폰 파일 보내기 · 폴더 추가하기</span>
+                    <span data-l="en">Send files from PC to phone · add folders</span>
+                    <span data-l="ja">PC → スマホへのファイル送信 · フォルダ追加</span>
+                  </th>
+                  <td><span class="compare-mark compare-yes" role="img" aria-label="포함" data-i18n-aria="compareYes"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></span></td>
+                  <td class="compare-col-member"><span class="compare-mark compare-yes" role="img" aria-label="포함" data-i18n-aria="compareYes"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></span></td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <span data-l="ko">날짜·장소별 폴더 보기 · 용량 큰 파일 조회</span>
+                    <span data-l="en">Browse by date &amp; place · view large files</span>
+                    <span data-l="ja">日付・場所ごとのフォルダ表示 · 容量の大きいファイル閲覧</span>
+                  </th>
+                  <td><span class="compare-mark compare-yes" role="img" aria-label="포함" data-i18n-aria="compareYes"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></span></td>
+                  <td class="compare-col-member"><span class="compare-mark compare-yes" role="img" aria-label="포함" data-i18n-aria="compareYes"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></span></td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <span data-l="ko">PC 화면 잠금 (PIN)</span>
+                    <span data-l="en">Lock the PC window with a PIN</span>
+                    <span data-l="ja">PC 画面のロック (PIN)</span>
+                  </th>
+                  <td><span class="compare-mark compare-yes" role="img" aria-label="포함" data-i18n-aria="compareYes"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></span></td>
+                  <td class="compare-col-member"><span class="compare-mark compare-yes" role="img" aria-label="포함" data-i18n-aria="compareYes"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></span></td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <span data-l="ko">모바일 데이터 연결 제어</span>
+                    <span data-l="en">Mobile data connection control</span>
+                    <span data-l="ja">モバイルデータ通信の制御</span>
+                  </th>
+                  <td><span class="compare-mark compare-yes" role="img" aria-label="포함" data-i18n-aria="compareYes"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></span></td>
+                  <td class="compare-col-member"><span class="compare-mark compare-yes" role="img" aria-label="포함" data-i18n-aria="compareYes"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></span></td>
+                </tr>
+                <tr class="compare-group">
+                  <th colspan="2" scope="colgroup">
+                    <span data-l="ko">내 PC AI · 정리</span>
+                    <span data-l="en">On-PC AI &amp; cleanup</span>
+                    <span data-l="ja">自宅 PC の AI・整理</span>
+                  </th>
+                  <td class="compare-col-member" aria-hidden="true"></td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <span data-l="ko">주제별 분류 (내 PC AI)</span>
+                    <span data-l="en">Sort by topic (On-PC AI)</span>
+                    <span data-l="ja">トピック別に分類 (PC 内 AI)</span>
+                  </th>
+                  <td><span class="compare-mark compare-no" role="img" aria-label="미포함" data-i18n-aria="compareNo">—</span></td>
+                  <td class="compare-col-member"><span class="compare-mark compare-yes" role="img" aria-label="포함" data-i18n-aria="compareYes"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></span></td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <span data-l="ko">사진 검색 (내 PC AI)</span>
+                    <span data-l="en">Photo search (On-PC AI)</span>
+                    <span data-l="ja">写真検索 (PC 内 AI)</span>
+                  </th>
+                  <td><span class="compare-mark compare-no" role="img" aria-label="미포함" data-i18n-aria="compareNo">—</span></td>
+                  <td class="compare-col-member"><span class="compare-mark compare-yes" role="img" aria-label="포함" data-i18n-aria="compareYes"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></span></td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <span data-l="ko">사람별 묶기 (내 PC AI)</span>
+                    <span data-l="en">Group by person (On-PC AI)</span>
+                    <span data-l="ja">人物ごとにまとめる (PC 内 AI)</span>
+                  </th>
+                  <td><span class="compare-mark compare-no" role="img" aria-label="미포함" data-i18n-aria="compareNo">—</span></td>
+                  <td class="compare-col-member"><span class="compare-mark compare-yes" role="img" aria-label="포함" data-i18n-aria="compareYes"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></span></td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <span data-l="ko">비슷한 사진·영상 정리</span>
+                    <span data-l="en">Tidy up similar photos &amp; videos</span>
+                    <span data-l="ja">似た写真・動画を整理</span>
+                  </th>
+                  <td><span class="compare-mark compare-no" role="img" aria-label="미포함" data-i18n-aria="compareNo">—</span></td>
+                  <td class="compare-col-member"><span class="compare-mark compare-yes" role="img" aria-label="포함" data-i18n-aria="compareYes"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></span></td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <span data-l="ko">흐린·어두운 사진 찾기</span>
+                    <span data-l="en">Find blurry or dark photos</span>
+                    <span data-l="ja">ブレ・暗い写真を検出</span>
+                  </th>
+                  <td><span class="compare-mark compare-no" role="img" aria-label="미포함" data-i18n-aria="compareNo">—</span></td>
+                  <td class="compare-col-member"><span class="compare-mark compare-yes" role="img" aria-label="포함" data-i18n-aria="compareYes"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></span></td>
+                </tr>
+                <tr class="compare-group">
+                  <th colspan="2" scope="colgroup">
+                    <span data-l="ko">자동 · 보호</span>
+                    <span data-l="en">Automation &amp; protection</span>
+                    <span data-l="ja">自動・保護</span>
+                  </th>
+                  <td class="compare-col-member" aria-hidden="true"></td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <span data-l="ko">광고 제거</span>
+                    <span data-l="en">Remove ads</span>
+                    <span data-l="ja">広告を非表示</span>
+                  </th>
+                  <td><span class="compare-mark compare-no" role="img" aria-label="미포함" data-i18n-aria="compareNo">—</span></td>
+                  <td class="compare-col-member"><span class="compare-mark compare-yes" role="img" aria-label="포함" data-i18n-aria="compareYes"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></span></td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <span data-l="ko">자동 백업 · 연·월별 폴더 자동 정리</span>
+                    <span data-l="en">Auto backup · yearly and monthly folder organization</span>
+                    <span data-l="ja">自動バックアップ · 年別・月別フォルダ自動整理</span>
+                  </th>
+                  <td><span class="compare-mark compare-no" role="img" aria-label="미포함" data-i18n-aria="compareNo">—</span></td>
+                  <td class="compare-col-member"><span class="compare-mark compare-yes" role="img" aria-label="포함" data-i18n-aria="compareYes"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></span></td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <span data-l="ko">사진 지도</span>
+                    <span data-l="en">Photo map</span>
+                    <span data-l="ja">写真マップ</span>
+                  </th>
+                  <td><span class="compare-mark compare-no" role="img" aria-label="미포함" data-i18n-aria="compareNo">—</span></td>
+                  <td class="compare-col-member"><span class="compare-mark compare-yes" role="img" aria-label="포함" data-i18n-aria="compareYes"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></span></td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <span data-l="ko">외장하드 백업</span>
+                    <span data-l="en">External drive backup</span>
+                    <span data-l="ja">外付け HDD バックアップ</span>
+                  </th>
+                  <td><span class="compare-mark compare-no" role="img" aria-label="미포함" data-i18n-aria="compareNo">—</span></td>
+                  <td class="compare-col-member"><span class="compare-mark compare-yes" role="img" aria-label="포함" data-i18n-aria="compareYes"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></span></td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
       </div>
@@ -2739,6 +3541,34 @@
         });
       });
       selectTab('pc', false);
+    })();
+
+    // 요금제 토글 (월간 | 평생 소장, 기본값: 평생 소장)
+    (function () {
+      const pricing = document.getElementById('pricing');
+      if (!pricing) return;
+      const toggleBtns = Array.prototype.slice.call(pricing.querySelectorAll('[data-pricing-plan]'));
+      const setPlan = (plan) => {
+        pricing.setAttribute('data-plan', plan);
+        toggleBtns.forEach((btn) => {
+          btn.setAttribute('aria-pressed', btn.getAttribute('data-pricing-plan') === plan ? 'true' : 'false');
+        });
+      };
+      toggleBtns.forEach((btn) => {
+        btn.addEventListener('click', () => setPlan(btn.getAttribute('data-pricing-plan')));
+      });
+      setPlan(pricing.getAttribute('data-plan') || 'lifetime');
+
+      // 모바일에서는 무료 시작 버튼이 .exe 대신 설치 안내로 이동
+      const freeCta = pricing.querySelector('[data-pricing-free-cta]');
+      if (freeCta) {
+        freeCta.addEventListener('click', (event) => {
+          if (!document.documentElement.classList.contains('is-mobile')) return;
+          event.preventDefault();
+          const install = document.getElementById('install');
+          if (install) install.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
     })();
 
     document.querySelectorAll('.faq-trigger').forEach((btn) => {
