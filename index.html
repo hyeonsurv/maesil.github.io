@@ -14,6 +14,7 @@
           desc: '매달 구독료 없이 스마트폰 사진과 영상을 원본 그대로 내 PC에 안전하게 보관하고 휴대폰 용량을 비우세요.',
           langLabel: '언어',
           navLabel: '주요 메뉴',
+          navChangelog: '업데이트 내역',
           brandAlt: '매실 로고',
           phoneAlt: '매실 안드로이드 앱 갤러리 화면 예시',
           stepAlt1: 'Windows의 PC 보호 화면에서 추가 정보 클릭',
@@ -117,6 +118,7 @@
           desc: 'Send phone photos and videos straight to your Windows PC over home Wi-Fi in original quality. No monthly cloud subscription, and you free up phone storage.',
           langLabel: 'Language',
           navLabel: 'Main menu',
+          navChangelog: 'Changelog',
           brandAlt: 'Maesil logo',
           phoneAlt: 'Maesil Android app gallery screen',
           stepAlt1: 'Click More info on the Windows protected your PC screen',
@@ -220,6 +222,7 @@
           desc: 'スマホの写真と動画を元画質のまま自宅 Wi-Fi で Windows PC に直接転送。クラウドの月額料金なしで、スマホの空き容量を増やせます。',
           langLabel: '言語',
           navLabel: 'メインメニュー',
+          navChangelog: '更新履歴',
           brandAlt: 'Maesil ロゴ',
           phoneAlt: 'Maesil Android アプリのギャラリー画面',
           stepAlt1: 'Windows の保護画面で [詳細情報] をクリック',
@@ -510,6 +513,7 @@
       font-size: 14.5px;
       font-weight: 500;
       color: var(--text-secondary);
+      white-space: nowrap;
       transition: color 0.16s ease;
     }
 
@@ -1189,6 +1193,16 @@
       }
     }
 
+    /* Keep the 4-item nav on one row before it collapses at 720px */
+    @media (max-width: 880px) {
+      .nav-right {
+        gap: 16px;
+      }
+      .nav-links {
+        gap: 16px;
+      }
+    }
+
     @media (max-width: 720px) {
       .nav-links {
         display: none;
@@ -1708,6 +1722,7 @@
         <nav class="nav-links" aria-label="주요 메뉴" data-i18n-aria="navLabel">
           <a class="nav-link" href="#features"><span data-l="ko">기능</span><span data-l="en">Features</span><span data-l="ja">機能</span></a>
           <a class="nav-link" href="#install"><span data-l="ko">설치 안내</span><span data-l="en">Setup</span><span data-l="ja">セットアップ</span></a>
+          <a class="nav-link" href="#changelog"><span data-i18n="navChangelog">업데이트 내역</span></a>
           <a class="nav-link" href="#faq"><span data-l="ko">자주 묻는 질문</span><span data-l="en">FAQ</span><span data-l="ja">よくある質問</span></a>
         </nav>
         <a class="nav-cta nav-cta-download" href="https://github.com/hyeonsurv/maesil.github.io/releases/latest/download/Maesil-Setup.exe">
