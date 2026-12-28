@@ -15,6 +15,7 @@
           langLabel: '언어',
           navLabel: '주요 메뉴',
           navChangelog: '업데이트 내역',
+          navSupport: '문의·건의',
           brandAlt: '매실 로고',
           phoneAlt: '매실 안드로이드 앱 갤러리 화면 예시',
           stepAlt1: 'Windows의 PC 보호 화면에서 추가 정보 클릭',
@@ -148,6 +149,7 @@
           langLabel: 'Language',
           navLabel: 'Main menu',
           navChangelog: 'Changelog',
+          navSupport: 'Support',
           brandAlt: 'Maesil logo',
           phoneAlt: 'Maesil Android app gallery screen',
           stepAlt1: 'Click More info on the Windows protected your PC screen',
@@ -281,6 +283,7 @@
           langLabel: '言語',
           navLabel: 'メインメニュー',
           navChangelog: '更新履歴',
+          navSupport: 'お問い合わせ',
           brandAlt: 'Maesil ロゴ',
           phoneAlt: 'Maesil Android アプリのギャラリー画面',
           stepAlt1: 'Windows の保護画面で [詳細情報] をクリック',
@@ -1278,22 +1281,13 @@
       .steps-grid {
         grid-template-columns: minmax(0, 1fr);
       }
-    }
-
-    /* Keep the 4-item nav on one row before it collapses at 720px */
-    @media (max-width: 880px) {
-      .nav-right {
-        gap: 16px;
-      }
+      /* 5-item nav (KO/EN/JA) no longer fits one row below 960px; hide links with the hero breakpoint */
       .nav-links {
-        gap: 16px;
+        display: none;
       }
     }
 
     @media (max-width: 720px) {
-      .nav-links {
-        display: none;
-      }
       .bento-grid {
         grid-template-columns: minmax(0, 1fr);
       }
@@ -1964,6 +1958,7 @@
           <a class="nav-link" href="#install"><span data-l="ko">설치 안내</span><span data-l="en">Setup</span><span data-l="ja">セットアップ</span></a>
           <a class="nav-link" href="#changelog"><span data-i18n="navChangelog">업데이트 내역</span></a>
           <a class="nav-link" href="#faq"><span data-l="ko">자주 묻는 질문</span><span data-l="en">FAQ</span><span data-l="ja">よくある質問</span></a>
+          <a class="nav-link" href="#support"><span data-i18n="navSupport">문의·건의</span></a>
         </nav>
         <a class="nav-cta nav-cta-download" href="https://github.com/hyeonsurv/maesil.github.io/releases/latest/download/Maesil-Setup.exe">
           <span data-l="ko">다운로드</span><span data-l="en">Download</span><span data-l="ja">ダウンロード</span>
