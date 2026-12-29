@@ -866,14 +866,50 @@
       color: var(--text-muted);
     }
 
-    .hero-meta-tip {
+    /* Hero SmartScreen notice (PC 다운로드 버튼 아래) */
+    .hero-ss-note {
+      margin: -6px 0 18px;
+      padding: 13px 18px;
+      border-radius: 16px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
       font-size: 12.5px;
-      color: var(--text-muted);
+      line-height: 1.6;
+      color: var(--text-secondary);
     }
 
-    .hero-meta-tip strong {
-      color: var(--text-secondary);
-      font-weight: 600;
+    .hero-ss-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .hero-ss-desc {
+      margin-top: 2px;
+    }
+
+    .hero-ss-steps {
+      list-style: none;
+      margin-top: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .hero-ss-steps li {
+      position: relative;
+      padding-left: 11px;
+    }
+
+    .hero-ss-steps li::before {
+      content: '';
+      position: absolute;
+      left: 1px;
+      top: 0.72em;
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: var(--text-muted);
     }
 
     .hero-copy-btn {
@@ -2574,16 +2610,31 @@
               <span data-l="ko">릴리즈 보기 →</span><span data-l="en">View releases →</span><span data-l="ja">リリースを見る →</span>
             </a>
           </div>
+          <div class="hero-ss-note">
+            <p class="hero-ss-title" data-l="ko">Windows 설치 시 '신뢰할 수 없음' 경고가 뜨는 경우:</p>
+            <p class="hero-ss-desc" data-l="ko">1인 개발 프로그램이라 아직 유료 코드 서명 인증서가 없어서 뜨는 정상 안내입니다.</p>
+            <ul class="hero-ss-steps" data-l="ko">
+              <li>다운로드: 파일 옆 ⋯ → [유지] → [더 보기] → [그래도 계속]</li>
+              <li>실행: 파란색 창에서 [추가 정보] → [실행]</li>
+            </ul>
+            <p class="hero-ss-title" data-l="en">If Windows shows a &quot;not trusted&quot; warning during install:</p>
+            <p class="hero-ss-desc" data-l="en">This is a normal notice: Maesil is made by an independent developer and does not have a paid code signing certificate yet.</p>
+            <ul class="hero-ss-steps" data-l="en">
+              <li>Download: ⋯ next to the file → Keep → Show more → Keep anyway</li>
+              <li>Run: in the blue window, click More info → Run anyway</li>
+            </ul>
+            <p class="hero-ss-title" data-l="ja">インストール時に Windows で「信頼できない」という警告が表示される場合:</p>
+            <p class="hero-ss-desc" data-l="ja">個人開発のプログラムで、まだ有料のコード署名証明書がないために表示される正常な案内です。</p>
+            <ul class="hero-ss-steps" data-l="ja">
+              <li>ダウンロード: ファイル横の ⋯ → [保持] → [詳細表示] → [保持する]</li>
+              <li>実行: 青い画面で [詳細情報] → [実行]</li>
+            </ul>
+          </div>
           <div class="hero-meta">
             <span>
               <span data-l="ko">Windows 10 / 11 (64bit) 지원 · 안드로이드 앱 무료</span>
               <span data-l="en">Windows 10 / 11 (64-bit) · Android app free</span>
               <span data-l="ja">Windows 10 / 11 (64bit) 対応 · Android アプリ 無料</span>
-            </span>
-            <span class="hero-meta-tip">
-              <span data-l="ko">처음 실행 시 Windows 안내창이 뜨면 <strong>[추가 정보] → [실행]</strong>을 눌러주세요.</span>
-              <span data-l="en">If a Windows warning appears the first time you run it, click <strong>More info → Run anyway</strong>.</span>
-              <span data-l="ja">初回起動時に Windows の警告が表示されたら <strong>[詳細情報] → [実行]</strong> を押してください。</span>
             </span>
           </div>
         </div>
